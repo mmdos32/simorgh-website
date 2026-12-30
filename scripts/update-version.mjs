@@ -13,7 +13,9 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const SITE_JSON = new URL('../src/data/site.json', import.meta.url);
-const API = 'https://api.github.com/repos/mmdos32/simorgh/releases/latest';
+// /releases/latest skips prereleases, and Simorgh ISOs are prereleases
+// for now, so take the newest non-draft release from the list instead.
+const API = 'https://api.github.com/repos/mmdos32/simorgh/releases?per_page=10';
 
 const headers = { Accept: 'application/vnd.github+json' };
 if (process.env.GITHUB_TOKEN) {
@@ -25,7 +27,14 @@ if (!res.ok) {
   console.error(`GitHub API returned ${res.status} ${res.statusText}`);
   process.exit(1);
 }
-const release = await res.json();
+const releases = await res.json();
+const release = Array.isArray(releases)
+  ? releases.find((r) => !r.draft)
+  : undefined;
+if (!release) {
+  console.error('No published Simorgh release found');
+  process.exit(1);
+}
 const isoVersion = release.tag_name;
 const releaseUrl = release.html_url;
 if (!isoVersion || !releaseUrl) {
