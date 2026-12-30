@@ -28,7 +28,7 @@ jobs:
 
       # Internal links are checked against dist/ with the base path
       # stripped (scripts/check-links.mjs). A generic checker like lychee
-      # resolves "/simorgh-website/docs/" on disk and fails, because the
+      # resolves "/pr-1/docs/" on disk and fails, because the
       # base path only exists once GitHub Pages serves the site. The
       # script also sanity-checks doctype/title/lang on every page and
       # fails on any broken internal link or missing base prefix.

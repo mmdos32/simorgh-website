@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: https://mmdos32.github.io/simorgh-website/
+      url: https://simorghlinux.ir/
     steps:
       - uses: actions/checkout@v4
 
@@ -44,9 +44,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Custom domain later: set SITE_BASE=/ and
-      # SITE_URL=https://simorghlinux.ir here (see README).
       - name: Build
+        env:
+          SITE_BASE: /
+          SITE_URL: https://simorghlinux.ir
         run: npm run build
 
       - name: Publish to gh-pages root (keep PR preview folders)

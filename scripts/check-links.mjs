@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Internal link + basic HTML check for the built site in dist/.
 //
-// A generic link checker (lychee & friends) resolves "/simorgh-website/docs/"
+// A generic link checker (lychee & friends) resolves "/pr-1/docs/"
 // against the filesystem and fails, because dist/ itself is the site root —
 // the base path only exists once GitHub Pages serves it. So this script
 // strips the configured base prefix before checking that the target file
@@ -13,7 +13,7 @@ import { readdir, readFile, stat } from 'node:fs/promises';
 import { join, dirname, resolve } from 'node:path';
 
 const distDir = resolve(process.argv[2] ?? 'dist');
-const base = (process.argv[3] ?? process.env.SITE_BASE ?? '/simorgh-website').replace(/\/+$/, '');
+const base = (process.argv[3] ?? process.env.SITE_BASE ?? '/').replace(/\/+$/, '');
 
 async function walk(dir) {
   const out = [];
