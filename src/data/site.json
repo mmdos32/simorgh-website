@@ -7,5 +7,5 @@
   "repoUrl": "https://github.com/mmdos32/simorgh",
   "activationCommand": "curl -fsSL https://simorgh.hesabist-app.ir/enable-updates.sh | sh",
   "license": "MIT",
-  "author": "Mohammad Fathian"
+  "author": "MF"
 }
