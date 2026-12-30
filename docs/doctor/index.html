@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>simorgh-doctor — Simorgh</title><meta name="description" content="A built-in health check that runs without sudo and reports plainly."><link rel="canonical" href="https://mmdos32.github.io/simorgh-website/docs/doctor/"><link rel="icon" type="image/svg+xml" href="/simorgh-website/favicon.svg"><link rel="apple-touch-icon" href="/simorgh-website/simorgh-logo.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Simorgh"><meta property="og:title" content="simorgh-doctor — Simorgh"><meta property="og:description" content="A built-in health check that runs without sudo and reports plainly."><meta property="og:url" content="https://mmdos32.github.io/simorgh-website/docs/doctor/"><meta property="og:image" content="https://mmdos32.github.io/simorgh-website/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="simorgh-doctor — Simorgh"><meta name="twitter:description" content="A built-in health check that runs without sudo and reports plainly."><meta name="twitter:image" content="https://mmdos32.github.io/simorgh-website/og.png"><meta name="theme-color" content="#1a1025"><script>
+      // Set the theme before first paint: saved choice wins, otherwise
+      // follow the operating system preference.
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('simorgh-theme');
+        } catch (e) {}
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = window.matchMedia('(prefers-color-scheme: light)').matches
+            ? 'light'
+            : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script><link rel="stylesheet" href="/simorgh-website/_astro/BaseLayout.CxnQnsre.css"></head><body><header class="nav"><div class="wrap nav-inner"><a class="brand" href="/simorgh-website/" aria-label="Simorgh home"><img src="/simorgh-website/simorgh-logo.svg" alt="" width="32" height="32"><span class="name">Simorgh</span><span class="ver">0.4.0</span></a><nav class="nav-links" aria-label="Main"><a href="/simorgh-website/">Home</a><a href="/simorgh-website/docs/" aria-current="page">Docs</a><a href="/simorgh-website/download/">Download</a><a class="hide-narrow" href="https://github.com/mmdos32/simorgh" rel="noopener">GitHub</a><button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><script type="module">document.querySelector(`[data-theme-toggle]`)?.addEventListener(`click`,()=>{let e=document.documentElement,t=e.dataset.theme===`dark`?`light`:`dark`;e.dataset.theme=t;try{localStorage.setItem(`simorgh-theme`,t)}catch{}});</script></nav></div></header><main><div class="wrap"><div class="man-head" aria-hidden="true"><span>SIMORGH(1)</span><span class="mid">Simorgh Manual</span><span>SIMORGH(1)</span></div><div class="docs-grid"><aside class="docs-sidebar"><h2>Documentation</h2><nav aria-label="Documentation"><ol><li><a href="/simorgh-website/docs/overview/">Overview</a></li><li><a href="/simorgh-website/docs/install/">Install</a></li><li><a href="/simorgh-website/docs/updating/">Updating</a></li><li><a href="/simorgh-website/docs/snapshots-rollback/">Snapshots &amp; Rollback</a></li><li><a href="/simorgh-website/docs/welcome/">Welcome App</a></li><li><a href="/simorgh-website/docs/doctor/" aria-current="page">simorgh-doctor</a></li><li><a href="/simorgh-website/docs/desktop/">Desktop</a></li><li><a href="/simorgh-website/docs/requirements/">Requirements</a></li><li><a href="/simorgh-website/docs/faq/">FAQ</a></li></ol></nav></aside><article class="prose"><h1>simorgh-doctor</h1><p class="lede">A built-in health check that runs without sudo and reports plainly.</p><p><code>simorgh-doctor</code> checks the health of your system and reports what it
+finds in plain language:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">simorgh-doctor</span></span></code></pre>
+<p>It runs <strong>without sudo</strong> — it only reads. Among other things it checks:</p>
+<ul>
+<li>Package database consistency and pending <code>.pacnew</code> files</li>
+<li>Failed systemd units (system and user)</li>
+<li>Snapshot service and recent snapshots</li>
+<li>Disk usage and Btrfs health</li>
+<li>Update channel configuration (the <code>[simorgh]</code> repo and signing key)</li>
+<li>zram swap status</li>
+<li>Network, audio, fonts, and locale basics</li>
+</ul>
+<p>Each check prints an <code>[ OK ]</code> line or a clear warning with a hint on what
+to do next. Run it after a big update, after a rollback, or whenever
+something feels off — it is the fastest way to see the state of the whole
+system at once.</p>
+<nav class="prev-next" aria-label="More documentation"><a href="/simorgh-website/docs/welcome/"><span class="dir">&larr; Previous</span>Welcome App</a><a class="next" href="/simorgh-website/docs/desktop/"><span class="dir">Next &rarr;</span>Desktop</a></nav></article></div></div></main><footer class="footer"><div class="wrap footer-inner"><span>Built by Mohammad Fathian</span><a href="https://github.com/mmdos32/simorgh" rel="noopener">GitHub</a><a href="/simorgh-website/docs/">Docs</a><a href="/simorgh-website/download/">Download</a><span class="spacer mono">Simorgh 0.4.0 · MIT License</span></div></footer><script>(function(){const docsUrl = "/simorgh-website/docs/";
+
+      // Cmd+K / Ctrl+K jumps to the docs, like a man page shortcut.
+      document.addEventListener('keydown', function (event) {
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+          event.preventDefault();
+          window.location.href = docsUrl;
+        }
+      });
+
+      // Copy buttons (data-copy holds the exact text).
+      document.addEventListener('click', function (event) {
+        var btn = event.target.closest('[data-copy]');
+        if (!btn) return;
+        var text = btn.getAttribute('data-copy');
+        function done() {
+          var old = btn.textContent;
+          btn.textContent = 'copied';
+          setTimeout(function () {
+            btn.textContent = old;
+          }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, done);
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+          } catch (e) {}
+          ta.remove();
+          done();
+        }
+      });
+    })();</script></body></html>
