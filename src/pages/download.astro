@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Terminal from '../components/Terminal.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import { withBase } from '../lib/url';
+import site from '../data/site.json';
+
+const joinScript = `# 1. Download both parts and download-simorgh.sh from the release page.
+# 2. Then run:
+chmod +x download-simorgh.sh
+./download-simorgh.sh
+# It joins the two parts into the ISO and verifies the sha256 checksum.`;
+---
+
+<BaseLayout
+  title="Download"
+  description={`Download Simorgh ${site.isoVersion}, the experimental Arch remaster ISO. Two-part download with a join-and-verify script and sha256 checksum.`}
+>
+  <div class="wrap">
+    <div class="man-head" aria-hidden="true">
+      <span>SIMORGH-DOWNLOAD(1)</span>
+      <span class="mid">Simorgh Manual</span>
+      <span>SIMORGH-DOWNLOAD(1)</span>
+    </div>
+
+    <section class="block prose" style="max-width: 52rem;">
+      <h1>Download Simorgh</h1>
+      <p class="lede">
+        Current ISO: <strong class="mono">{site.isoVersion}</strong> ·
+        installed system version: <strong class="mono">{site.systemVersion}</strong>
+      </p>
+
+      <div class="experimental-strip">
+        <strong>Experimental release.</strong> This ISO is VM-tested and not
+        yet verified on real hardware. UEFI only; Secure Boot is not
+        supported in v1. Please try it in a virtual machine first.
+      </div>
+
+      <h2>Why two parts?</h2>
+      <p>
+        GitHub release assets are limited to 2 GiB per file, and the ISO is
+        larger than that. So the image ships as two parts, plus a small
+        <code>download-simorgh.sh</code> script that joins them back into a
+        single ISO and verifies the sha256 checksum for you.
+      </p>
+
+      <p>
+        <a class="btn btn-primary" href={site.releaseUrl} rel="noopener">
+          Get {site.isoVersion} on GitHub
+        </a>
+      </p>
+
+      <h2>Join and verify</h2>
+      <CodeBlock code={joinScript} />
+      <p>
+        Prefer to check by hand? The release page lists the sha256 checksum
+        of the joined ISO; compare it with:
+      </p>
+      <CodeBlock code="sha256sum simorgh-*.iso" />
+
+      <h2>Requirements</h2>
+      <table>
+        <tbody>
+          <tr><th scope="row">Firmware</th><td>UEFI (Secure Boot unsupported in v1)</td></tr>
+          <tr><th scope="row">CPU</th><td>64-bit x86_64</td></tr>
+          <tr><th scope="row">Memory</th><td>4 GiB RAM recommended (zram helps on smaller machines)</td></tr>
+          <tr><th scope="row">Disk</th><td>25 GiB or more recommended</td></tr>
+          <tr><th scope="row">Network</th><td>Internet connection for updates and extra bundles</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Full details in <a href={withBase('/docs/requirements/')}>Requirements</a>,
+        and the walkthrough in <a href={withBase('/docs/install/')}>Install</a>.
+      </p>
+
+      <h2>Already running an older install?</h2>
+      <p>
+        Installs from the first ISO can switch on the signed update channel
+        with one command. It adds the <code>[simorgh]</code> repository
+        (Simorgh's own packages only — everything else still comes from the
+        official Arch repos) and installs <code>simorgh-update</code>:
+      </p>
+      <CodeBlock code={site.activationCommand} />
+
+      <Terminal title="user@simorgh: ~">
+        <span class="prompt">$</span> simorgh-update
+        {'\n'}:: Taking a pre-update snapshot...
+        {'\n'}:: Syncing core, extra, simorgh...
+        {'\n'}[ <span class="ok">OK</span> ] System is up to date (Simorgh {site.systemVersion})
+      </Terminal>
+    </section>
+  </div>
+</BaseLayout>

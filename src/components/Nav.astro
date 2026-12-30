@@ -1,0 +1,27 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { withBase } from '../lib/url';
+import site from '../data/site.json';
+
+const path = Astro.url.pathname;
+const isHome = path === withBase('/') || path === withBase('');
+const isDocs = path.startsWith(withBase('/docs'));
+const isDownload = path.startsWith(withBase('/download'));
+---
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href={withBase('/')} aria-label="Simorgh home">
+      <img src={withBase('/simorgh-logo.svg')} alt="" width="32" height="32" />
+      <span class="name">Simorgh</span>
+      <span class="ver">{site.systemVersion}</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href={withBase('/')} aria-current={isHome ? 'page' : undefined}>Home</a>
+      <a href={withBase('/docs/')} aria-current={isDocs ? 'page' : undefined}>Docs</a>
+      <a href={withBase('/download/')} aria-current={isDownload ? 'page' : undefined}>Download</a>
+      <a class="hide-narrow" href={site.repoUrl} rel="noopener">GitHub</a>
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>

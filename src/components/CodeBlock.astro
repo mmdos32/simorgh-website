@@ -1,0 +1,19 @@
+---
+interface Props {
+  code: string;
+  copy?: boolean;
+}
+const { code, copy = true } = Astro.props;
+const lines = code.replace(/\n$/, '').split('\n');
+---
+
+<div class="codeblock">
+  {
+    copy && (
+      <button class="copy-btn" type="button" data-copy={code} aria-label="Copy code">
+        copy
+      </button>
+    )
+  }
+  <pre>{lines.map((line, i) => <span class="line" data-line={i + 1}>{line || ' '}</span>)}</pre>
+</div>

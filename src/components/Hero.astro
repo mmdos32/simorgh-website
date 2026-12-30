@@ -1,0 +1,20 @@
+---
+import { withBase } from '../lib/url';
+import site from '../data/site.json';
+---
+
+<section class="hero">
+  <div class="wrap">
+    <img class="hero-logo" src={withBase('/simorgh-logo.svg')} alt="Simorgh logo" width="132" height="132" />
+    <h1>Simorgh</h1>
+    <p class="tagline">
+      {site.tagline} An Arch remaster with KDE Plasma on Wayland, Btrfs
+      snapshots you can roll back, and updates that take one command.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href={withBase('/download/')}>Download {site.isoVersion}</a>
+      <a class="btn btn-ghost" href={withBase('/docs/')}>Read the docs</a>
+    </div>
+    <p class="kbd-hint">Press <kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere to jump to the docs.</p>
+  </div>
+</section>

@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Terminal from '../components/Terminal.astro';
+import FeatureCards from '../components/FeatureCards.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import { withBase } from '../lib/url';
+import site from '../data/site.json';
+---
+
+<BaseLayout
+  title="Simorgh"
+  description="Simorgh is an Arch Linux remaster with KDE Plasma on Wayland, Btrfs snapshots with one-command rollback, and no telemetry, ads, or forced updates."
+>
+  <div class="wrap">
+    <div class="man-head" aria-hidden="true">
+      <span>SIMORGH(1)</span>
+      <span class="mid">General Commands Manual</span>
+      <span>SIMORGH(1)</span>
+    </div>
+  </div>
+
+  <Hero />
+
+  <div class="status-strip">
+    <div class="wrap">
+      <span>system <b>{site.systemVersion}</b></span>
+      <span>iso <b>{site.isoVersion}</b></span>
+      <span>base <b>Arch Linux</b></span>
+      <span>desktop <b>KDE Plasma · Wayland</b></span>
+      <span>license <b>{site.license}</b></span>
+      <span><span class="dot">&#9679;</span> experimental</span>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="boot-log" aria-hidden="true">
+        <span>[ <span class="ok">OK</span> ] Mounted Btrfs subvolumes @ @home @var_log @snapshots</span>
+        <span>[ <span class="ok">OK</span> ] Started Snapper snapshot service</span>
+        <span>[ <span class="ok">OK</span> ] Reached target Graphical Interface (Wayland)</span>
+      </div>
+
+      <Terminal title="user@simorgh: ~">
+        <span class="prompt">$</span> fastfetch
+        {'\n'}<span class="amber">        ___</span>          <span class="amber">user@simorgh</span>
+        {'\n'}<span class="amber">   ____/   \___</span>      ----------------
+        {'\n'}<span class="amber">  /  __/  ___  \</span>     OS: Simorgh {site.systemVersion} x86_64
+        {'\n'}<span class="amber">  \____\____   /</span>     Kernel: Linux (Arch)
+        {'\n'}<span class="amber">       \______/</span>      DE: KDE Plasma (Wayland)
+        {'\n'}                      Shell: bash
+        {'\n'}                      Packages: pacman (official Arch repos)
+        {'\n'}                      Filesystem: Btrfs (zstd) + ext4 /boot
+        {'\n'}<span class="prompt">$</span> simorgh-doctor
+        {'\n'}[ <span class="ok">OK</span> ] packages, snapshots, services, disk — all healthy
+      </Terminal>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Arch, without the weekend of setup</h2>
+      <p class="block-sub">
+        Simorgh is a remaster, not a fork: the official Arch repositories,
+        pacman, and a Plasma desktop that is ready at first boot — with the
+        safety net of snapshots underneath.
+      </p>
+      <FeatureCards />
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Updates take one command</h2>
+      <p class="block-sub">
+        <code class="mono">simorgh-update</code> takes a snapshot first, then
+        upgrades with pacman. If anything breaks, roll back and carry on.
+        Older installs can enable the update channel with a single line:
+      </p>
+      <CodeBlock code={site.activationCommand} />
+      <p>
+        <a href={withBase('/docs/updating/')}>How updating works &rarr;</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="experimental-strip">
+        <strong>Experimental, honestly.</strong> Simorgh {site.isoVersion} is
+        tested in virtual machines and has not yet been verified on real
+        hardware. It is UEFI-only, and Secure Boot is not supported in v1.
+        Try it in a VM first, and keep backups of anything you care about.
+      </div>
+    </div>
+  </section>
+</BaseLayout>

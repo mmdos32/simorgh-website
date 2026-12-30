@@ -1,0 +1,62 @@
+/* Simorgh design tokens — "Alborz Dawn".
+   Dark: deep plum + amber + cream.
+   Light: unified lavender-white, white cards, amber accent only.
+   Terminals stay dark in both modes. */
+
+:root {
+  --plum: #1a1025;
+  --amber: #f59e0b;
+  --amber-bright: #fbbf24;
+  --amber-deep: #d97706;
+  --cream: #fff3e8;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "Fira Code", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --max-width: 1120px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a1025;
+  --bg-raised: #241638;
+  --surface: #2a1a42;
+  --surface-2: #33204f;
+  --text: #fff3e8;
+  --text-muted: #c9b8dd;
+  --border: #453063;
+  --accent: #f59e0b;
+  --accent-text: #1a1025;
+  --link: #fbbf24;
+  --code-bg: #140b1f;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f5fa;
+  --bg-raised: #f7f5fa;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --text: #2a1a42;
+  --text-muted: #6b5b84;
+  --border: #e3dcee;
+  --accent: #f59e0b;
+  --accent-text: #1a1025;
+  --link: #b45309;
+  --code-bg: #1a1025;
+  --shadow: 0 14px 40px rgba(42, 26, 66, 0.1);
+}
+
+/* Terminal windows are dark in both themes. */
+:root {
+  --term-bg: #140b1f;
+  --term-bar: #241638;
+  --term-text: #fff3e8;
+  --term-muted: #a58fc4;
+  --term-amber: #fbbf24;
+  --term-green: #4ade80;
+  --term-border: #453063;
+}

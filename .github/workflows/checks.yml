@@ -1,0 +1,36 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # Internal links are checked against dist/ with the base path
+      # stripped (scripts/check-links.mjs). A generic checker like lychee
+      # resolves "/simorgh-website/docs/" on disk and fails, because the
+      # base path only exists once GitHub Pages serves the site. The
+      # script also sanity-checks doctype/title/lang on every page and
+      # fails on any broken internal link or missing base prefix.
+      - name: Check internal links and HTML basics
+        run: npm run check-links

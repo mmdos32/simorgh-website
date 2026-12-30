@@ -1,0 +1,105 @@
+name: PR Preview
+
+# Builds each pull request with base /simorgh-website/pr-<n> and
+# publishes it to the pr-<n>/ folder of the gh-pages branch — the same
+# branch deploy.yml publishes the main site to (root, keep_files: true).
+# That shared-branch setup is what lets previews and production coexist
+# on one GitHub Pages site.
+#
+# Only same-repository PRs get previews: fork PRs run with a read-only
+# token and cannot push to gh-pages.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pr-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: >-
+      github.event.action != 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build with preview base path
+        env:
+          SITE_BASE: /simorgh-website/pr-${{ github.event.pull_request.number }}
+        run: npm run build
+
+      - name: Publish preview to gh-pages/pr-${{ github.event.pull_request.number }}
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          destination_dir: pr-${{ github.event.pull_request.number }}
+          keep_files: true
+          commit_message: "preview: PR #${{ github.event.pull_request.number }} (${{ github.sha }})"
+
+      - name: Comment preview URL on the PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const marker = '<!-- simorgh-preview -->';
+            const url = `https://mmdos32.github.io/simorgh-website/pr-${context.issue.number}/`;
+            const body = `${marker}\nPreview for this PR: ${url}\n\nBuilt from ${context.sha}. The preview is removed when the PR closes.`;
+            const { data: comments } = await github.rest.issues.listComments({
+              ...context.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find((c) => c.body?.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                ...context.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                ...context.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }
+
+  cleanup:
+    if: >-
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove preview folder from gh-pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          git clone --branch gh-pages --single-branch --depth 1 \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          cd gh-pages
+          if [ -d "pr-${PR_NUMBER}" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git rm -r --quiet "pr-${PR_NUMBER}"
+            git commit -m "preview: remove PR #${PR_NUMBER}"
+            git push
+          else
+            echo "No preview folder for PR #${PR_NUMBER}; nothing to clean."
+          fi

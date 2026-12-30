@@ -1,0 +1,59 @@
+name: Deploy
+
+# Publishes the built site to the root of the gh-pages branch.
+#
+# Why not actions/deploy-pages? PR previews (preview.yml) publish to
+# pr-<n>/ folders of the same Pages site, and the artifact-based deploy
+# cannot share a site with branch folders. One gh-pages branch serves
+# both: this workflow writes the root with keep_files: true so preview
+# folders survive, preview.yml writes only its own folder.
+#
+# GitHub Pages must be set to: Source "Deploy from a branch",
+# branch gh-pages, folder / (root).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  deploy:
+    needs: checks
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: https://mmdos32.github.io/simorgh-website/
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Custom domain later: set SITE_BASE=/ and
+      # SITE_URL=https://simorghlinux.ir here (see README).
+      - name: Build
+        run: npm run build
+
+      - name: Publish to gh-pages root (keep PR preview folders)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          keep_files: true
+          commit_message: "deploy: ${{ github.sha }}"

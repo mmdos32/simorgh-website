@@ -1,0 +1,54 @@
+---
+import { withBase } from '../lib/url';
+
+const features = [
+  {
+    kicker: 'snapshots',
+    title: 'Roll back in one command',
+    body: 'Btrfs subvolumes with Snapper snapshots. A bad update is one sudo simorgh-rollback away from undone — your home directory is preserved.',
+    href: '/docs/snapshots-rollback/',
+  },
+  {
+    kicker: 'updates',
+    title: 'One-command updates',
+    body: 'simorgh-update snapshots first, then runs pacman -Syu against the official Arch repos. A daily check tells you when updates are waiting.',
+    href: '/docs/updating/',
+  },
+  {
+    kicker: 'desktop',
+    title: 'KDE Plasma on Wayland',
+    body: 'A clean Plasma desktop with Firefox, Flatpak, and the paru AUR helper. Persian keyboard on Alt+Shift with Vazirmatn fonts out of the box.',
+    href: '/docs/desktop/',
+  },
+  {
+    kicker: 'welcome',
+    title: 'Welcome app bundles',
+    body: 'Gaming, printer, virtualization, creator, and backup bundles — plus Discover, VS Code, LibreOffice, VLC, and NVIDIA drivers. Nothing runs without your confirmation.',
+    href: '/docs/welcome/',
+  },
+  {
+    kicker: 'doctor',
+    title: 'simorgh-doctor',
+    body: 'A built-in health check for packages, snapshots, services, and disk. Runs without sudo and tells you plainly what needs attention.',
+    href: '/docs/doctor/',
+  },
+  {
+    kicker: 'principles',
+    title: 'No telemetry, no ads',
+    body: 'No tracking, no advertising, no forced updates. Packages come from the official Arch repositories; the signed [simorgh] repo carries only Simorgh\u2019s own packages.',
+    href: '/docs/overview/',
+  },
+];
+---
+
+<div class="cards">
+  {
+    features.map((f) => (
+      <a class="card" href={withBase(f.href)}>
+        <span class="card-kicker">{f.kicker}</span>
+        <h3>{f.title}</h3>
+        <p>{f.body}</p>
+      </a>
+    ))
+  }
+</div>

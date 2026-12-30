@@ -1,0 +1,14 @@
+---
+import { withBase } from '../lib/url';
+import site from '../data/site.json';
+---
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>Built by {site.author}</span>
+    <a href={site.repoUrl} rel="noopener">GitHub</a>
+    <a href={withBase('/docs/')}>Docs</a>
+    <a href={withBase('/download/')}>Download</a>
+    <span class="spacer mono">Simorgh {site.systemVersion} · {site.license} License</span>
+  </div>
+</footer>

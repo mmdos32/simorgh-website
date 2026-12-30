@@ -1,0 +1,54 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import DocsSidebar from '../components/DocsSidebar.astro';
+import { getCollection } from 'astro:content';
+import { withBase } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+
+const docs = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+const index = docs.findIndex((d) => d.id === current);
+const prev = index > 0 ? docs[index - 1] : undefined;
+const next = index >= 0 && index < docs.length - 1 ? docs[index + 1] : undefined;
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="wrap">
+    <div class="man-head" aria-hidden="true">
+      <span>SIMORGH(1)</span>
+      <span class="mid">Simorgh Manual</span>
+      <span>SIMORGH(1)</span>
+    </div>
+    <div class="docs-grid">
+      <DocsSidebar current={current} />
+      <article class="prose">
+        <slot />
+        {
+          (prev || next) && (
+            <nav class="prev-next" aria-label="More documentation">
+              {prev ? (
+                <a href={withBase(`/docs/${prev.id}/`)}>
+                  <span class="dir">&larr; Previous</span>
+                  {prev.data.title}
+                </a>
+              ) : (
+                <span />
+              )}
+              {next && (
+                <a class="next" href={withBase(`/docs/${next.id}/`)}>
+                  <span class="dir">Next &rarr;</span>
+                  {next.data.title}
+                </a>
+              )}
+            </nav>
+          )
+        }
+      </article>
+    </div>
+  </div>
+</BaseLayout>

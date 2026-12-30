@@ -1,0 +1,60 @@
+name: Update ISO version
+
+# Daily: point the site's download links at the latest mmdos32/simorgh
+# release. scripts/update-version.mjs updates only isoVersion and
+# releaseUrl in src/data/site.json.
+#
+# systemVersion is intentionally manual: it is the version of the
+# installed system, which rises with in-place updates and is bumped by
+# hand for system releases — it does not follow ISO releases.
+#
+# A push made with GITHUB_TOKEN does not trigger other workflows, so
+# after committing, this workflow explicitly dispatches deploy.yml
+# (workflow_dispatch is exempt from that rule).
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-version
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check latest Simorgh release
+        id: update
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          output="$(node scripts/update-version.mjs)"
+          echo "$output"
+          echo "$output" | grep -E '^changed=' >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push if changed
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/site.json
+          git commit -m "chore: point download at latest Simorgh ISO release"
+          git push
+
+      - name: Trigger deploy
+        if: steps.update.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main

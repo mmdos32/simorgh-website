@@ -1,0 +1,31 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { getCollection } from 'astro:content';
+import { withBase } from '../../lib/url';
+
+const docs = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<DocsLayout
+  title="Documentation"
+  description="Simorgh documentation: overview, installation, updating, snapshots and rollback, the Welcome app, simorgh-doctor, the desktop, requirements, and FAQ."
+>
+  <h1>Documentation</h1>
+  <p class="lede">
+    Everything about Simorgh, in nine short topics. Start with the overview
+    if you are new, or jump straight to what you need.
+  </p>
+  <div class="cards" style="grid-template-columns: 1fr;">
+    {
+      docs.map((doc) => (
+        <a class="card" href={withBase(`/docs/${doc.id}/`)}>
+          <span class="card-kicker">
+            {String(doc.data.order).padStart(2, '0')}
+          </span>
+          <h3>{doc.data.title}</h3>
+          <p>{doc.data.description}</p>
+        </a>
+      ))
+    }
+  </div>
+</DocsLayout>
