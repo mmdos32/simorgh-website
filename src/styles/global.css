@@ -533,7 +533,7 @@ section.block > h2, .block-title {
 .hero::before { display: none; }
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
   position: relative;
@@ -614,3 +614,5 @@ section.block > h2, .block-title {
 .prose table { display: block; overflow-x: auto; max-width: 100%; }
 img, svg, video { max-width: 100%; }
 html, body { overflow-x: clip; }
+
+.hero-copy { max-width: 46rem; }
