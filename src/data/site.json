@@ -1,7 +1,7 @@
 {
   "name": "Simorgh",
   "tagline": "Arch Linux, ready at dawn.",
-  "systemVersion": "0.4.2",
+  "systemVersion": "0.4.2.1",
   "isoVersion": "v0.1.0-experimental",
   "releaseUrl": "https://github.com/mmdos32/simorgh/releases/tag/v0.1.0-experimental",
   "repoUrl": "https://github.com/mmdos32/simorgh",
