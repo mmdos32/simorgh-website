@@ -1,23 +1,30 @@
 ---
 import { withBase } from '../lib/url';
 
+const icons = { snapshots: '↺', updates: 'ϟ', desktop: '▭', persian: 'ف', welcome: '✦', doctor: '+', principles: '◇' };
 const features = [
   {
     kicker: 'snapshots',
-    title: 'Roll back in one command',
-    body: 'Btrfs subvolumes with Snapper snapshots. A bad update is one sudo simorgh-rollback away from undone — your home directory is preserved.',
+    title: 'Atomic Recovery',
+    body: 'Btrfs snapshots and rollback. A bad update is one command away from undone — your home directory is preserved.',
     href: '/docs/snapshots-rollback/',
   },
   {
     kicker: 'updates',
-    title: 'One-command updates',
-    body: 'simorgh-update snapshots first, then runs pacman -Syu against the official Arch repos. A daily check tells you when updates are waiting.',
+    title: 'One-command Updates',
+    body: 'Simplified system maintenance: simorgh-update snapshots first, then upgrades with pacman.',
     href: '/docs/updating/',
   },
   {
     kicker: 'desktop',
-    title: 'KDE Plasma on Wayland',
-    body: 'A clean Plasma desktop with Firefox, Flatpak, and the paru AUR helper. Persian keyboard on Alt+Shift with Vazirmatn fonts out of the box.',
+    title: 'Modern Desktop',
+    body: 'KDE Plasma on Wayland, with Firefox, Flatpak, and the paru AUR helper ready at first boot.',
+    href: '/docs/desktop/',
+  },
+  {
+    kicker: 'persian',
+    title: 'Persian from the start',
+    body: 'Persian keyboard on Alt+Shift and Vazirmatn fonts out of the box — no post-install setup.',
     href: '/docs/desktop/',
   },
   {
@@ -45,7 +52,7 @@ const features = [
   {
     features.map((f) => (
       <a class="card" href={withBase(f.href)}>
-        <span class="card-kicker">{f.kicker}</span>
+        <span class="card-icon" aria-hidden="true">{icons[f.kicker]}</span><span class="card-kicker">{f.kicker}</span>
         <h3>{f.title}</h3>
         <p>{f.body}</p>
       </a>

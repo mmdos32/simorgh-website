@@ -1,20 +1,53 @@
 ---
 import { withBase } from '../lib/url';
 import site from '../data/site.json';
+
+const wallpaper = withBase('/alborz-dawn.jpg');
+const chips = ['Arch Linux', 'KDE Plasma', 'Wayland', 'Btrfs'];
 ---
 
-<section class="hero">
-  <div class="wrap">
-    <img class="hero-logo" src={withBase('/simorgh-logo.svg')} alt="Simorgh logo" width="132" height="132" />
-    <h1>Simorgh</h1>
-    <p class="tagline">
-      {site.tagline} An Arch remaster with KDE Plasma on Wayland, Btrfs
-      snapshots you can roll back, and updates that take one command.
-    </p>
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href={withBase('/download/')}>Download {site.isoVersion}</a>
-      <a class="btn btn-ghost" href={withBase('/docs/')}>Read the docs</a>
+<section class="hero" style={`--hero-wallpaper: url('${wallpaper}')`}>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <img class="hero-logo" src={withBase('/simorgh-logo.svg')} alt="Simorgh logo" width="112" height="112" />
+      <h1>Simorgh</h1>
+      <p class="tagline">{site.tagline}</p>
+      <p class="hero-desc">
+        An Arch remaster with KDE Plasma on Wayland, Btrfs snapshots
+        you can roll back, and updates that take one command.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href={withBase('/download/')}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download {site.isoVersion}
+        </a>
+        <a class="btn btn-ghost" href={withBase('/docs/')}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Zm0 16a2 2 0 0 1 2-2h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Read the docs
+        </a>
+      </div>
+      <ul class="tech-chips" aria-label="Built on">
+        {chips.map((chip) => <li>{chip}</li>)}
+      </ul>
+      <p class="kbd-hint">Press <kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere to jump to the docs.</p>
     </div>
-    <p class="kbd-hint">Press <kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere to jump to the docs.</p>
+
+    <figure class="desktop-card" aria-label="Simorgh desktop with the Alborz Dawn wallpaper">
+      <img src={wallpaper} alt="Simorgh desktop with the Alborz Dawn wallpaper" width="960" height="540" />
+      <div class="desktop-dock" aria-hidden="true">
+        <span class="dock-app dock-firefox"></span>
+        <span class="dock-app dock-files"></span>
+        <span class="dock-app dock-terminal">&gt;_</span>
+        <span class="dock-app dock-store"></span>
+        <span class="dock-app dock-settings"></span>
+        <span class="dock-app dock-grid"></span>
+      </div>
+      <div class="desktop-panel" aria-hidden="true">
+        <span class="panel-active">1</span><span>2</span><span>3</span><span>4</span>
+        <span class="panel-spacer"></span>
+        <span class="panel-dot"></span><span class="panel-dot"></span><span class="panel-dot"></span>
+        <span class="panel-version">{site.systemVersion}</span>
+      </div>
+    </figure>
   </div>
 </section>
