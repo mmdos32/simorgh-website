@@ -21,10 +21,9 @@ on Arch.</p>
 <h2 id="does-it-collect-telemetry">Does it collect telemetry?</h2>
 <p>No. No telemetry, no ads, no forced updates. A daily check can notify you
 that updates are available; installing them is always your decision.</p>
-<h2 id="why-is-the-iso-in-two-parts">Why is the ISO in two parts?</h2>
-<p>GitHub limits release assets to 2 GiB per file and the ISO is bigger. The
-release includes <code>download-simorgh.sh</code>, which joins the parts and verifies
-the sha256 checksum. See the <a href="../../download/">Download</a> page.</p>
+<h2 id="where-do-i-download-the-iso">Where do I download the ISO?</h2>
+<p>One file from the <a href="../../download/">Download</a> page, with its sha256
+checksum beside it. The GitHub release mirrors the same ISO.</p>
 <h2 id="what-happens-if-an-update-breaks-my-system">What happens if an update breaks my system?</h2>
 <p>Roll back: <code>sudo simorgh-rollback &lt;n&gt;</code>. A snapshot is taken automatically
 before every <code>simorgh-update</code>, your <code>/home</code> is preserved, and the
