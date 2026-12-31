@@ -54,7 +54,7 @@ jobs:
           commit_message: "preview: PR #${{ github.event.pull_request.number }} (${{ github.sha }})"
 
       - name: Comment preview URL on the PR
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const marker = '<!-- simorgh-preview -->';
