@@ -17,16 +17,3 @@
   </svg>
 </button>
 
-<script>
-  const btn = document.querySelector('[data-theme-toggle]');
-  btn?.addEventListener('click', () => {
-    const root = document.documentElement;
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem('simorgh-theme', next);
-    } catch {
-      /* storage unavailable; theme still applies for this page */
-    }
-  });
-</script>
