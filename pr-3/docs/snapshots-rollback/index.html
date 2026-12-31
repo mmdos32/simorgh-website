@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Snapshots &amp; Rollback — Simorgh</title><meta name="description" content="Btrfs subvolumes, Snapper snapshots, and rolling back a bad update."><link rel="canonical" href="https://simorghlinux.ir/pr-3/docs/snapshots-rollback/"><link rel="icon" type="image/svg+xml" href="/pr-3/favicon.svg"><link rel="apple-touch-icon" href="/pr-3/simorgh-logo.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Simorgh"><meta property="og:title" content="Snapshots &amp; Rollback — Simorgh"><meta property="og:description" content="Btrfs subvolumes, Snapper snapshots, and rolling back a bad update."><meta property="og:url" content="https://simorghlinux.ir/pr-3/docs/snapshots-rollback/"><meta property="og:image" content="https://simorghlinux.ir/pr-3/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Snapshots &amp; Rollback — Simorgh"><meta name="twitter:description" content="Btrfs subvolumes, Snapper snapshots, and rolling back a bad update."><meta name="twitter:image" content="https://simorghlinux.ir/pr-3/og.png"><meta name="theme-color" content="#1a1025"><script>
+      // Set the theme before first paint: saved choice wins, otherwise
+      // follow the operating system preference.
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('simorgh-theme');
+        } catch (e) {}
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = window.matchMedia('(prefers-color-scheme: light)').matches
+            ? 'light'
+            : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script><link rel="stylesheet" href="/pr-3/_astro/BaseLayout.BARPvLKh.css"></head><body><header class="nav"><div class="wrap nav-inner"><a class="brand" href="/pr-3/" aria-label="Simorgh home"><img src="/pr-3/simorgh-logo.svg" alt="" width="32" height="32"><span class="name">Simorgh</span><span class="ver">0.4.0</span></a><nav class="nav-links" aria-label="Main"><a href="/pr-3/">Home</a><a href="/pr-3/docs/" aria-current="page">Docs</a><a href="/pr-3/download/">Download</a><a class="hide-narrow" href="https://github.com/mmdos32/simorgh" rel="noopener">GitHub</a><button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><script type="module">document.querySelector(`[data-theme-toggle]`)?.addEventListener(`click`,()=>{let e=document.documentElement,t=e.dataset.theme===`dark`?`light`:`dark`;e.dataset.theme=t;try{localStorage.setItem(`simorgh-theme`,t)}catch{}});</script></nav></div></header><main><div class="wrap"><div class="man-head" aria-hidden="true"><span>SIMORGH(1)</span><span class="mid">Simorgh Manual</span><span>SIMORGH(1)</span></div><div class="docs-grid"><aside class="docs-sidebar"><h2>Documentation</h2><nav aria-label="Documentation"><ol><li><a href="/pr-3/docs/overview/">Overview</a></li><li><a href="/pr-3/docs/install/">Install</a></li><li><a href="/pr-3/docs/updating/">Updating</a></li><li><a href="/pr-3/docs/snapshots-rollback/" aria-current="page">Snapshots &amp; Rollback</a></li><li><a href="/pr-3/docs/welcome/">Welcome App</a></li><li><a href="/pr-3/docs/doctor/">simorgh-doctor</a></li><li><a href="/pr-3/docs/desktop/">Desktop</a></li><li><a href="/pr-3/docs/requirements/">Requirements</a></li><li><a href="/pr-3/docs/faq/">FAQ</a></li></ol></nav></aside><article class="prose"><h1>Snapshots &amp; Rollback</h1><p class="lede">Btrfs subvolumes, Snapper snapshots, and rolling back a bad update.</p><p>Simorgh’s safety net is Btrfs. The root filesystem is split into
+subvolumes:</p>
+<table>
+<thead>
+<tr>
+<th>Subvolume</th>
+<th>Mounted at</th>
+<th>In snapshots?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@</code></td>
+<td><code>/</code></td>
+<td>Yes — this is what rolls back</td>
+</tr>
+<tr>
+<td><code>@home</code></td>
+<td><code>/home</code></td>
+<td>No — preserved across rollbacks</td>
+</tr>
+<tr>
+<td><code>@var_log</code></td>
+<td><code>/var/log</code></td>
+<td>No — logs survive for debugging</td>
+</tr>
+<tr>
+<td><code>@snapshots</code></td>
+<td><code>/.snapshots</code></td>
+<td>Holds the snapshots themselves</td>
+</tr>
+</tbody>
+</table>
+<p>Compression is zstd, and <code>/boot</code> is a separate ext4 partition.</p>
+<h2 id="when-snapshots-are-taken">When snapshots are taken</h2>
+<ul>
+<li>Automatically before every <code>simorgh-update</code>.</li>
+<li>On a schedule by Snapper’s timers.</li>
+<li>Manually, whenever you like, with Snapper’s own commands.</li>
+</ul>
+<h2 id="rolling-back">Rolling back</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> simorgh-rollback</span><span style="color:#F97583"> &lt;</span><span style="color:#E1E4E8">n</span><span style="color:#F97583">&gt;</span></span></code></pre>
+<p>Replace <code>&lt;n&gt;</code> with the snapshot number (list them with
+<code>snapper list</code>). The rollback restores the system subvolume from that
+snapshot and takes effect on the next boot. You can also pick a snapshot
+from the boot menu.</p>
+<p>Two things to know:</p>
+<ul>
+<li><strong><code>/home</code> is preserved.</strong> Your files, settings, and documents are not
+touched by a rollback.</li>
+<li><strong>Kernels are not rolled back.</strong> <code>/boot</code> is ext4, outside the snapshots,
+so the kernel stays at its current version. If a kernel update is the
+problem, boot the <code>linux-lts</code> fallback kernel from the boot menu instead.</li>
+</ul>
+<nav class="prev-next" aria-label="More documentation"><a href="/pr-3/docs/updating/"><span class="dir">&larr; Previous</span>Updating</a><a class="next" href="/pr-3/docs/welcome/"><span class="dir">Next &rarr;</span>Welcome App</a></nav></article></div></div></main><footer class="footer"><div class="wrap footer-inner"><span>Built by MF</span><a href="https://github.com/mmdos32/simorgh" rel="noopener">GitHub</a><a href="/pr-3/docs/">Docs</a><a href="/pr-3/download/">Download</a><a class="donate" href="https://www.coffeete.ir/mmdfathian?type=Donate" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> Buy me a coffee</a><span class="spacer mono">Simorgh 0.4.0 · MIT License</span></div></footer><script>(function(){const docsUrl = "/pr-3/docs/";
+
+      // Cmd+K / Ctrl+K jumps to the docs, like a man page shortcut.
+      document.addEventListener('keydown', function (event) {
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+          event.preventDefault();
+          window.location.href = docsUrl;
+        }
+      });
+
+      // Copy buttons (data-copy holds the exact text).
+      document.addEventListener('click', function (event) {
+        var btn = event.target.closest('[data-copy]');
+        if (!btn) return;
+        var text = btn.getAttribute('data-copy');
+        function done() {
+          var old = btn.textContent;
+          btn.textContent = 'copied';
+          setTimeout(function () {
+            btn.textContent = old;
+          }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, done);
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+          } catch (e) {}
+          ta.remove();
+          done();
+        }
+      });
+    })();</script></body></html>
