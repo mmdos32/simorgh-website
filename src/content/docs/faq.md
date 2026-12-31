@@ -16,11 +16,10 @@ on Arch.
 No. No telemetry, no ads, no forced updates. A daily check can notify you
 that updates are available; installing them is always your decision.
 
-## Why is the ISO in two parts?
+## Where do I download the ISO?
 
-GitHub limits release assets to 2 GiB per file and the ISO is bigger. The
-release includes `download-simorgh.sh`, which joins the parts and verifies
-the sha256 checksum. See the [Download](../../download/) page.
+One file from the [Download](../../download/) page, with its sha256
+checksum beside it. The GitHub release mirrors the same ISO.
 
 ## What happens if an update breaks my system?
 

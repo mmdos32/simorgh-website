@@ -10,9 +10,8 @@ order: 2
 
 ## 1. Download the ISO
 
-The ISO is larger than GitHub's 2 GiB per-file release limit, so it ships
-in two parts with a `download-simorgh.sh` script that joins them and
-verifies the sha256 checksum. See the [Download](../../download/) page.
+Grab the single ISO file from the [Download](../../download/) page and
+verify its sha256 checksum before writing it to USB.
 
 ## 2. Write it to a USB stick
 
