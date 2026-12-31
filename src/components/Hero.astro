@@ -3,6 +3,7 @@ import { withBase } from '../lib/url';
 import site from '../data/site.json';
 
 const wallpaper = withBase('/alborz-dawn.jpg');
+const desktop = withBase('/simorgh-desktop.jpg');
 const chips = ['Arch Linux', 'KDE Plasma', 'Wayland', 'Btrfs'];
 ---
 
@@ -32,22 +33,8 @@ const chips = ['Arch Linux', 'KDE Plasma', 'Wayland', 'Btrfs'];
       <p class="kbd-hint">Press <kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere to jump to the docs.</p>
     </div>
 
-    <figure class="desktop-card" aria-label="Simorgh desktop with the Alborz Dawn wallpaper">
-      <img src={wallpaper} alt="Simorgh desktop with the Alborz Dawn wallpaper" width="960" height="540" />
-      <div class="desktop-dock" aria-hidden="true">
-        <span class="dock-app dock-firefox"></span>
-        <span class="dock-app dock-files"></span>
-        <span class="dock-app dock-terminal">&gt;_</span>
-        <span class="dock-app dock-store"></span>
-        <span class="dock-app dock-settings"></span>
-        <span class="dock-app dock-grid"></span>
-      </div>
-      <div class="desktop-panel" aria-hidden="true">
-        <span class="panel-active">1</span><span>2</span><span>3</span><span>4</span>
-        <span class="panel-spacer"></span>
-        <span class="panel-dot"></span><span class="panel-dot"></span><span class="panel-dot"></span>
-        <span class="panel-version">{site.systemVersion}</span>
-      </div>
+    <figure class="desktop-card">
+      <img src={desktop} alt="The Simorgh desktop with the Alborz Dawn wallpaper and taskbar" width="1600" height="891" />
     </figure>
   </div>
 </section>
